@@ -115,8 +115,71 @@ Two separate threshold values are used to prevent frequent switching of the stre
 16. Repeat the process continuously.
 
 ---
+## PROGRAM 
+#define LDR_PIN A0
+#define LED_PIN D13
 
+int adcValue;
+float darkness;
+int streetlightState = LOW;
+
+void setup()
+{
+  pinMode(LED_PIN, OUTPUT);
+
+  Serial.begin(115200);
+  analogReadResolution(12);
+
+  Serial.println("AUTOMATIC STREET LIGHTING SYSTEM");
+  Serial.println("--------------------------------");
+}
+
+void loop()
+{
+  // Read light sensor simulation
+  adcValue = analogRead(LDR_PIN);
+
+  // Calculate darkness percentage
+  darkness = (adcValue * 100.0) / 4095.0;
+
+  // Apply threshold conditions
+  if (adcValue >= 2800)
+  {
+    streetlightState = HIGH;
+  }
+  else if (adcValue <= 2200)
+  {
+    streetlightState = LOW;
+  }
+
+  // Control streetlight LED
+  digitalWrite(LED_PIN, streetlightState);
+
+  // Display output on Serial Monitor
+  Serial.print("ADC Value: ");
+  Serial.println(adcValue);
+
+  Serial.print("Darkness: ");
+  Serial.print(darkness, 1);
+  Serial.println("%");
+
+  Serial.print("Streetlight: ");
+
+  if (streetlightState == HIGH)
+  {
+    Serial.println("ON");
+  }
+  else
+  {
+    Serial.println("OFF");
+  }
+
+  Serial.println("--------------------------------");
+
+  delay(1000);
+}
 ## Circuit Connections
+<img width="947" height="840" alt="image" src="https://github.com/user-attachments/assets/ba9353c9-5e51-4536-837f-0a31a9237947" />
 
 ### Potentiometer – LDR Simulation
 
